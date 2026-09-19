@@ -1,4 +1,19 @@
 # Hyprland-specific environment for UWSM.
 # Keep HYPR* and AQ_* variables in this file.
 
-export HYPRCURSOR_SIZE=24
+export TERM=xterm-kitty
+
+# Resolve stable PCI paths to their current DRM card names at session start.
+# NVIDIA is primary for the 5120x1440@240 gaming display; AMD drives DP-3.
+hypr_nvidia_drm="$(readlink -f /dev/dri/by-path/pci-0000:01:00.0-card 2>/dev/null)"
+hypr_amd_drm="$(readlink -f /dev/dri/by-path/pci-0000:74:00.0-card 2>/dev/null)"
+
+if [ -n "$hypr_nvidia_drm" ] && [ -n "$hypr_amd_drm" ]; then
+    export AQ_DRM_DEVICES="$hypr_nvidia_drm:$hypr_amd_drm"
+fi
+
+unset hypr_nvidia_drm hypr_amd_drm
+
+# Prefer explicit modifiers for cross-GPU buffers. This is the current
+# Aquamarine workaround for mixed NVIDIA/AMD output stability.
+export AQ_FORCE_LINEAR_BLIT=0

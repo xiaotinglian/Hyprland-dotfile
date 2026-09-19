@@ -1,15 +1,11 @@
--- Converted from config/animations.lua
+hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
+hl.curve("easy", { type = "spring", mass = 1, stiffness = 500, dampening = 35 })
 
-hl.config({
-    animations = {
-        enabled = true,
-    },
-})
-
-hl.curve("overshot", { type = "bezier", points = { { 0.13, 0.99 }, { 0.29, 1.1 } } })
-
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4, bezier = "overshot", style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "default", style = "popin 80%" })
-hl.animation({ leaf = "border", enabled = true, speed = 5, bezier = "default" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 6, bezier = "overshot", style = "slide" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 6, bezier = "overshot", style = "slidefade 80%" })
+hl.animation({ leaf = "global", enabled = true, speed = 3, bezier = "quick" })
+hl.animation({ leaf = "windows", enabled = true, speed = 3, spring = "easy", style = "popin 85%" })
+hl.animation({ leaf = "border", enabled = true, speed = 5, bezier = "quick" })
+hl.animation({ leaf = "fade", enabled = true, speed = 4, bezier = "quick" })
+hl.animation({ leaf = "layers", enabled = true, speed = 4, bezier = "quick", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "quick", style = "slide" })
+hl.animation({ leaf = "specialWorkspaceIn", enabled = true, speed = 2, bezier = "quick", style = "slide top" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 2, bezier = "quick", style = "slide bottom" })

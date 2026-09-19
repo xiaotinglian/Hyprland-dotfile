@@ -2,18 +2,20 @@
 # Hyprland wiki recommends keeping toolkit/theming vars here.
 
 export GDK_SCALE=2
-export XCURSOR_SIZE=32
-export XCURSOR_THEME=Adwaita
+export XCURSOR_SIZE=24
+export XCURSOR_THEME=Bibata-Modern-Ice
+export HYPRCURSOR_SIZE=24
+export HYPRCURSOR_THEME=Bibata-Modern-Ice
 
 export GDK_BACKEND=wayland,x11,*
 export QT_QPA_PLATFORM=wayland;xcb
+export QT_QPA_PLATFORMTHEME=qt6ct
 export SDL_VIDEODRIVER=wayland
 export MOZ_ENABLE_WAYLAND=1
-export ELECTRON_OZONE_PLATFORM_HINT=wayland
-export OZONE_PLATFORM=wayland
+export ELECTRON_OZONE_PLATFORM_HINT=auto
 
 # Keep Steam text at normal size even with global desktop scaling.
-export STEAM_FORCE_DESKTOPUI_SCALING=1 steam
+export STEAM_FORCE_DESKTOPUI_SCALING=1
 
 # Optional IME variables for fcitx:
 # export GTK_IM_MODULE=fcitx
@@ -21,3 +23,11 @@ export STEAM_FORCE_DESKTOPUI_SCALING=1 steam
 # export XMODIFIERS=@im=fcitx
 # export GLFW_IM_MODULE=fcitx
 # export SDL_IM_MODULE=fcitx
+
+# NVIDIA / Wayland
+export GBM_BACKEND=nvidia-drm
+export __GLX_VENDOR_LIBRARY_NAME=nvidia
+export LIBVA_DRIVER_NAME=nvidia
+export XDG_SESSION_TYPE=wayland
+export __GL_GSYNC_ALLOWED=1
+export __GL_VRR_ALLOWED=0

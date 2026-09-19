@@ -23,3 +23,4 @@ require("config.windowrules")
 
 -- For personal overrides, create config/user.lua and uncomment the line below.
 -- require("config.user")
+

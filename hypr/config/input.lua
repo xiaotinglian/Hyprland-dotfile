@@ -1,5 +1,3 @@
--- Converted from config/input.lua
-
 hl.config({
     input = {
         follow_mouse = 2,

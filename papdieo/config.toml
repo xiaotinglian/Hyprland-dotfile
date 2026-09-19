@@ -1,0 +1,6 @@
+monitor_wallpaper_dirs = { DP-5 = "/home/shawn/Videos", DP-3 = "//home/shawn/Videos" }
+monitor_fit_modes = { DP-5 = "contain", DP-3 = "contain" }
+monitors = ["DP-5", "DP-3"]
+video_fps = 60
+rotation_seconds = 300
+daemon_interval_seconds = 300

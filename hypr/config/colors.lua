@@ -1,13 +1,10 @@
--- Converted from config/colors.lua
-
 return {
-    lgreen = "rgba(82dcccff)",
-    mgreen = "rgba(00aa84ff)",
-    dgreen = "rgba(007d6fff)",
-    lblue = "rgba(01ccffff)",
-    mblue = "rgba(182545ff)",
-    dblue = "rgba(111826ff)",
-    white = "rgba(ffffffff)",
-    grey = "rgba(ddddddff)",
-    gray = "rgba(798bb2ff)",
+    primary = "rgba(bdc2ffff)",
+    secondary = "rgba(c5c4ddff)",
+    tertiary = "rgba(e7b9d5ff)",
+    surface = "rgba(131318ff)",
+    surfaceContainer = "rgba(1f1f25ff)",
+    surfaceVariant = "rgba(46464fff)",
+    onSurface = "rgba(e4e1e9ff)",
+    error = "rgba(ffb4abff)",
 }

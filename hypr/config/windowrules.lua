@@ -1,72 +1,106 @@
--- Converted from config/windowrules.lua
-
-local chromiumBrowserClass = "^((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge(-stable)?|Vivaldi-stable|helium)$"
-local firefoxBrowserClass = "^([fF]irefox|zen|librewolf)$"
-local pipBrowserClass = "^((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge(-stable)?|Vivaldi-stable|helium|[fF]irefox|zen|librewolf)$"
+local browserClass = "^((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge(-stable)?|Vivaldi-stable|helium|[fF]irefox|zen|librewolf)$"
 local pipTitle = "^(?i)picture[ -]?in[ -]?picture$"
 local floatingDialogTitle = "^(Open.*Files?|Open [Ff]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to (open|save).*|[Cc]hoose.*)$"
+local steamClass = "^steam$"
+local gameClass = "^(steam_app_.*|gamescope)$"
+local webcamOverlayTitle = "^WebcamOverlay$"
+
+-- hl.window_rule({
+--     name = "float-all-windows",
+--     match = { class = ".*" },
+--     float = true,
+-- })
 
 hl.window_rule({
-    name = "tag-chromium-based-browser",
-    match = { class = chromiumBrowserClass },
-    tag = "+chromium-based-browser",
+    name = "tag-browser",
+    match = { class = browserClass },
+    tag = "+browser",
 })
 
 hl.window_rule({
-    name = "tag-firefox-based-browser",
-    match = { class = firefoxBrowserClass },
-    tag = "+firefox-based-browser",
-})
-
-hl.window_rule({
-    name = "tile-chromium-based-browser",
-    match = { tag = "chromium-based-browser" },
-    tile = true,
-})
-
-hl.window_rule({
-    name = "opacity-chromium",
-    match = { tag = "chromium-based-browser" },
-    opacity = "1 0.97",
-})
-
-hl.window_rule({
-    name = "opacity-firefox",
-    match = { tag = "firefox-based-browser" },
+    name = "browser-opacity",
+    match = { tag = "browser" },
     opacity = "1 0.97",
 })
 
 hl.window_rule({
     name = "browser-media-no-opacity",
     match = {
-        class = pipBrowserClass,
+        class = browserClass,
         title = "^(?i).*(youtube|twitch|zoom|google meet).*$",
     },
     opacity = "1.0 1.0",
 })
 
 hl.layer_rule({
-    name = "hyprshot-selection-no-anim",
-    match = { namespace = "selection" },
+    name = "noctalia",
+    match = {
+        namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+    },
     no_anim = true,
+    ignore_alpha = 0.5,
+    blur = true,
+    blur_popups = true,
 })
 
-hl.window_rule({ name = "tag-pip-title", match = { class = pipBrowserClass, title = pipTitle }, tag = "+pip" })
-hl.window_rule({ name = "tag-pip-initial-title", match = { class = pipBrowserClass, initial_title = pipTitle }, tag = "+pip" })
-hl.window_rule({ name = "pip-float", match = { tag = "pip" }, float = true })
-hl.window_rule({ name = "pip-pin", match = { tag = "pip" }, pin = true })
-hl.window_rule({ name = "pip-size", match = { tag = "pip" }, size = "600 338" })
-hl.window_rule({ name = "pip-keep-aspect", match = { tag = "pip" }, keep_aspect_ratio = true })
-hl.window_rule({ name = "pip-no-border", match = { tag = "pip" }, border_size = 0 })
-hl.window_rule({ name = "pip-opacity", match = { tag = "pip" }, opacity = "1 1" })
-hl.window_rule({ name = "pip-move", match = { tag = "pip" }, move = "(monitor_w-window_w-40) (monitor_h*0.04)" })
+hl.window_rule({
+    name = "noctalia-float",
+    match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" },
+    float = true,
+    size = { "monitor_w*0.30", "monitor_h*0.70" },
+})
 
-hl.window_rule({ name = "steam-float", match = { class = "^steam$" }, float = true })
-hl.window_rule({ name = "steam-center", match = { class = "^steam$", title = "^Steam$" }, center = true })
-hl.window_rule({ name = "steam-opacity", match = { class = "^steam$" }, opacity = "1 1" })
-hl.window_rule({ name = "steam-size-main", match = { class = "^steam$", title = "^Steam$" }, size = "1100 700" })
-hl.window_rule({ name = "steam-size-friends", match = { class = "^steam$", title = "^Friends List$" }, size = "460 800" })
-hl.window_rule({ name = "steam-idle-inhibit", match = { class = "^steam$" }, idle_inhibit = "fullscreen" })
+hl.window_rule({ name = "tag-pip-title", match = { class = browserClass, title = pipTitle }, tag = "+pip" })
+hl.window_rule({ name = "tag-pip-initial-title", match = { class = browserClass, initial_title = pipTitle }, tag = "+pip" })
+
+hl.window_rule({
+    name = "pip",
+    match = { tag = "pip" },
+    float = true,
+    pin = true,
+    size = "600 338",
+    keep_aspect_ratio = true,
+    border_size = 0,
+    opacity = "1 1",
+    move = "(monitor_w-window_w-40) (monitor_h*0.04)",
+})
+
+hl.window_rule({
+    name = "steam",
+    match = { class = steamClass },
+    float = true,
+    opacity = "1 1",
+    idle_inhibit = "fullscreen",
+})
+
+hl.window_rule({
+    name = "steam-main",
+    match = { class = steamClass, title = "^Steam$" },
+    center = true,
+    size = "1500 1000",
+})
+
+hl.window_rule({ name = "steam-size-friends", match = { class = steamClass, title = "^Friends List$" }, size = "460 800" })
+
+hl.window_rule({
+    name = "games-performance",
+    match = { class = gameClass },
+    content = "game",
+    no_anim = true,
+    no_blur = true,
+    no_shadow = true,
+    opacity = "1 1",
+    idle_inhibit = "fullscreen",
+})
+
+-- These legacy rules are not exposed as named fields by the Lua config API.
+hl.window_rule({
+    { class = gameClass },
+    {
+        no_gaps_when_only = 2,
+        focus_on_close = 1,
+    },
+})
 
 hl.window_rule({ name = "discord-float", match = { class = "^(discord|Discord)$" }, float = true })
 
@@ -76,9 +110,19 @@ hl.window_rule({
     tag = "+terminal",
 })
 
-hl.window_rule({ name = "floating-window-float", match = { tag = "floating-window" }, float = true })
-hl.window_rule({ name = "floating-window-center", match = { tag = "floating-window" }, center = true })
-hl.window_rule({ name = "floating-window-size", match = { tag = "floating-window" }, size = "875 600" })
+hl.window_rule({
+    name = "terminal-default-size",
+    match = { tag = "terminal" },
+    size = "900 600",
+})
+
+hl.window_rule({
+    name = "floating-window",
+    match = { tag = "floating-window" },
+    float = true,
+    center = true,
+    size = "875 600",
+})
 
 hl.window_rule({
     name = "tag-floating-window-main",
@@ -87,18 +131,9 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "tag-current-app-dialogs",
-    match = {
-        class = "^(code|microsoft-edge)$",
-        title = floatingDialogTitle,
-    },
-    tag = "+floating-window",
-})
-
-hl.window_rule({
     name = "tag-floating-window-dialogs",
     match = {
-        class = "(xdg-desktop-portal-gtk|sublime_text|DesktopEditors|org.gnome.Nautilus)",
+        class = "^(code|microsoft-edge|xdg-desktop-portal-gtk|sublime_text|DesktopEditors|org\\.gnome\\.Nautilus)$",
         title = floatingDialogTitle,
     },
     tag = "+floating-window",
@@ -112,27 +147,12 @@ hl.window_rule({
     opacity = "1 1",
 })
 
-hl.window_rule({ name = "webcam-overlay-float", match = { title = "^WebcamOverlay$" }, float = true })
-hl.window_rule({ name = "webcam-overlay-pin", match = { title = "^WebcamOverlay$" }, pin = true })
-hl.window_rule({ name = "webcam-overlay-no-focus", match = { title = "^WebcamOverlay$" }, no_initial_focus = true })
-hl.window_rule({ name = "webcam-overlay-no-dim", match = { title = "^WebcamOverlay$" }, no_dim = true })
-hl.window_rule({ name = "webcam-overlay-move", match = { title = "^WebcamOverlay$" }, move = "(monitor_w-window_w-40) (monitor_h-window_h-40)" })
-
 hl.window_rule({
-    { class = "^steam_app_.*$", }, -- Applies rules to Proton games
-    {
-        no_gaps_when_only = 2,
-        allow_tearing = true, -- Great for tearing-capable GPUs
-        no_blur = true,
-        focus_on_close = 1,
-    }
-})
-
-hl.window_rule({
-    { class = "^steam$", title = "^Steam$" }, -- Steam client itself
-    {
-        float = true,
-        move = "cursor 0 0",
-        size = "1000 700"
-    }
+    name = "webcam-overlay",
+    match = { title = webcamOverlayTitle },
+    float = true,
+    pin = true,
+    no_initial_focus = true,
+    no_dim = true,
+    move = "(monitor_w-window_w-40) (monitor_h-window_h-40)",
 })
