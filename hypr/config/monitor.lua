@@ -1,4 +1,3 @@
--- RTX 4070 Ti SUPER: primary gaming display with fullscreen game/video VRR.
 hl.monitor({
     output = "DP-5",
     mode = "5120x1440@240",
@@ -7,7 +6,6 @@ hl.monitor({
     vrr = 3,
 })
 
--- AMD iGPU: keep VRR off to favor stable cross-GPU presentation.
 hl.monitor({
     output = "DP-3",
     mode = "3440x1440@99.99",

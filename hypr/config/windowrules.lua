@@ -32,24 +32,6 @@ hl.window_rule({
     opacity = "1.0 1.0",
 })
 
-hl.layer_rule({
-    name = "noctalia",
-    match = {
-        namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
-    },
-    no_anim = true,
-    ignore_alpha = 0.5,
-    blur = true,
-    blur_popups = true,
-})
-
-hl.window_rule({
-    name = "noctalia-float",
-    match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" },
-    float = true,
-    size = { "monitor_w*0.30", "monitor_h*0.70" },
-})
-
 hl.window_rule({ name = "tag-pip-title", match = { class = browserClass, title = pipTitle }, tag = "+pip" })
 hl.window_rule({ name = "tag-pip-initial-title", match = { class = browserClass, initial_title = pipTitle }, tag = "+pip" })
 

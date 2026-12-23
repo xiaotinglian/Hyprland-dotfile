@@ -2,7 +2,7 @@ return {
     mainMod = "SUPER",
     fileManager = "nautilus",
     terminal = "kitty",
-    browser = "google-chrome-stable",
+    browser = "zen-browser",
     editor = "code",
     calculator = "gnome-calculator",
 }
